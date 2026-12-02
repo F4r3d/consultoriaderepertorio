@@ -41,7 +41,17 @@ export default function Header() {
           </Link> */}
         </nav>
 
-        {/* Botão de Ação */}
+             {/* Botão de Envio */}
+             <div className="hidden md:flex items-center gap-4">
+        <Link
+  href="/submeter"
+  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-amber-500/10"
+>
+  Submeter
+</Link>
+</div>
+
+        {/* Botão de Cadastro */}
         <div className="hidden md:flex items-center gap-4">
           <Link
             href="/#cadastro"
