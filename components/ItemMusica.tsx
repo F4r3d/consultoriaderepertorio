@@ -105,7 +105,7 @@ export default function ItemMusica({ id, titulo, autores, mp3, letra, estilos, t
     const url = `${window.location.origin}/musica/${id}`;
     const shareData = {
       title: titulo,
-      text: `Ouça "${titulo}"${exibicaoAutores ? ` - ${exibicaoAutores}` : ""}`,
+      text: `Ouça "${titulo}"${exibicaoAutores ? ` - ${exibicaoAutores}` : ""}   `,
       url,
     };
 

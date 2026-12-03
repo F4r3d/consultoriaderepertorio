@@ -81,13 +81,13 @@ export default function Header() {
       {isMenuOpen && (
         <div className="md:hidden pt-4 pb-2 border-t border-slate-800/80 mt-3 space-y-3 flex flex-col text-sm text-slate-300">
           <Link href="/#proposta" onClick={() => setIsMenuOpen(false)} className="px-2 py-1 hover:text-amber-400">
-            A Sossego
+            Sobre
+          </Link>
+          <Link href="/#como-funciona" onClick={() => setIsMenuOpen(false)} className="px-2 py-1 hover:text-amber-400">
+            Como Funciona
           </Link>
           <Link href="/estilos" onClick={() => setIsMenuOpen(false)} className="px-2 py-1 hover:text-amber-400">
-            Estilos
-          </Link>
-          <Link href="/acervo" onClick={() => setIsMenuOpen(false)} className="px-2 py-1 hover:text-amber-400">
-            Acervo
+            Músicas
           </Link>
           <Link href="/#cadastro" onClick={() => setIsMenuOpen(false)} className="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-center text-sm mt-2">
             Fazer Cadastro
