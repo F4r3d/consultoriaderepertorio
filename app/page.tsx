@@ -33,7 +33,7 @@ export default function SossegoLandingPage() {
         <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-xs font-semibold uppercase tracking-widest mb-6">
+          <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900 border border-slate-800 text-amber-400 text-base font-semibold uppercase tracking-widest mb-6">
             <Radio className="w-4 h-4 animate-pulse" /> Edição Musical Ativa & Pitching
           </span>
 
@@ -90,7 +90,7 @@ export default function SossegoLandingPage() {
               <p className="text-slate-400 mb-6 leading-relaxed">
                 Suas guias e composições não foram feitas para ficar acumulando poeira no celular. A Sossego faz a gestão das suas obras e realiza o trabalho ativo de pitching para grandes nomes e produtoras.
               </p>
-              <ul className="space-y-3 text-sm text-slate-300 mb-8">
+              <ul className="space-y-3 text-base text-slate-300 mb-8">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-amber-400" /> Pitching ativo para artistas e gravadoras
                 </li>
@@ -112,7 +112,7 @@ export default function SossegoLandingPage() {
               <p className="text-slate-400 mb-6 leading-relaxed">
                 Acelere o processo de repertório do seu próximo projeto, álbum ou single. Acesse uma curadoria exclusiva de faixas inéditas prontas para gravação e com liberação ágil.
               </p>
-              <ul className="space-y-3 text-sm text-slate-300 mb-8">
+              <ul className="space-y-3 text-base text-slate-300 mb-8">
                 <li className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-orange-400" /> Acesso a obras inéditas e exclusivas
                 </li>
@@ -312,8 +312,16 @@ export default function SossegoLandingPage() {
 
       {/* Footer */}
       <footer className="py-10 px-6 border-t border-slate-900 bg-slate-950 text-slate-500 text-sm text-center">
-        <p>© {new Date().getFullYear()} <strong>Sossego Edição Ativa & Produção Musical</strong>. Todos os direitos reservados.</p>
-      </footer>
+  <p>
+    © {new Date().getFullYear()}{" "}
+    <img
+      src="/logo_sossego.png"
+      alt=""
+      className="inline-block h-8 w-auto align-middle mx-1"
+    />
+    <strong>Sossego Produções Edição Ativa & Produção Musical</strong>. Todos os direitos reservados.
+  </p>
+</footer>
     </div>
   );
 }

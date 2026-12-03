@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from 'react';
 import ModalLetra from './ModalLetra';
-import { Play, Pause, Square, FileText } from 'lucide-react';
+import { Play, Pause, Square, FileText, Share2 } from 'lucide-react';
 
 const formatarTempo = (tempoEmSegundos: number) => {
   const minutos = Math.floor(tempoEmSegundos / 60);
@@ -101,6 +101,34 @@ export default function ItemMusica({ id, titulo, autores, mp3, letra, estilos, t
       });
   };
 
+  const handleShare = async () => {
+    const url = `${window.location.origin}/musica/${id}`;
+    const shareData = {
+      title: titulo,
+      text: `Ouça "${titulo}"${exibicaoAutores ? ` - ${exibicaoAutores}` : ""}`,
+      url,
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+        return;
+      }
+
+      await navigator.clipboard.writeText(url);
+    } catch (error) {
+      if (error instanceof DOMException && error.name === "AbortError") {
+        return;
+      }
+
+      try {
+        await navigator.clipboard.writeText(url);
+      } catch {
+        // navegador bloqueou a área de transferência
+      }
+    }
+  };
+
   return (
     <div className="bg-slate-950 border-b border-slate-800 hover:bg-slate-900/50 transition-colors px-3 py-3">
       <div className="flex flex-col gap-2 md:grid md:grid-cols-[80px_250px_minmax(100px,180px)_140px_1fr] md:items-center md:gap-3 md:py-0">
@@ -134,14 +162,21 @@ export default function ItemMusica({ id, titulo, autores, mp3, letra, estilos, t
               onClick={handleStop}
               className="w-7 h-7 shrink-0 rounded-full text-slate-500 hover:text-amber-400 flex items-center justify-center transition-colors cursor-pointer"
             >
-              <Square className="w-3.5 h-3.5" />
+              <Square className="w-4 h-4" />
             </button>
 
             <button
               onClick={handleToggleLyrics}
               className="w-7 h-7 shrink-0 rounded-full text-slate-500 hover:text-amber-400 flex items-center justify-center transition-colors cursor-pointer"
             >
-              <FileText className="w-3.5 h-3.5" />
+              <FileText className="w-4 h-4" />
+            </button>
+
+             <button
+              onClick={handleShare}
+              className="w-7 h-7 shrink-0 rounded-full text-slate-500 hover:text-amber-400 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <Share2 className="w-4 h-4" />
             </button>
           </div>
 

@@ -12,23 +12,28 @@ export default function Header() {
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-all shadow-md shadow-amber-500/10">
+          {/* <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 flex items-center justify-center group-hover:bg-amber-500 group-hover:text-slate-950 transition-all shadow-md shadow-amber-500/10">
             <Music className="w-5 h-5" />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xl font-black tracking-tight text-white leading-none">
-              SOSSEGO
+          </div> */}
+          <img
+  src="/logo.svg"
+  alt="Consultoria de Repertório"
+  className="h-10 w-auto opacity-90 group-hover:opacity-100 transition-opacity"
+/>
+          <div className="flex flex-col gap-1">
+            <span className="text-base font-black tracking-tight text-white leading-none">
+              CONSULTORIA DE REPERTÓRIO
             </span>
-            <span className="text-[10px] font-semibold tracking-widest text-amber-400 uppercase">
+            <span className="text-xs font-semibold tracking-widest text-amber-400 uppercase">
               Edição Ativa
             </span>
           </div>
         </Link>
 
         {/* Links do Menu */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <nav className="hidden md:flex items-center gap-8 text-lg font-medium text-slate-300">
           <Link href="/#proposta" className="hover:text-amber-400 transition-colors">
-            A Sossego
+            Sobre
           </Link>
           <Link href="/#como-funciona" className="hover:text-amber-400 transition-colors">
             Como Funciona
@@ -41,25 +46,27 @@ export default function Header() {
           </Link> */}
         </nav>
 
-             {/* Botão de Envio */}
-             <div className="hidden md:flex items-center gap-4">
-        <Link
-  href="/submeter"
-  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-amber-500/10"
->
-  Submeter
-</Link>
-</div>
+             
 
         {/* Botão de Cadastro */}
         <div className="hidden md:flex items-center gap-4">
           <Link
             href="/#cadastro"
-            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-all shadow-lg shadow-amber-500/10"
+            className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-base transition-all shadow-lg shadow-amber-500/10"
           >
             Fazer Cadastro
           </Link>
         </div>
+
+        {/* Botão de Envio */}
+             <div className="hidden md:flex items-center gap-4">
+        <Link
+  href="/submeter"
+  className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-base transition-all shadow-lg shadow-amber-500/10"
+>
+  Submeter
+</Link>
+</div>
 
         {/* Mobile Menu Button */}
         <button
@@ -84,6 +91,9 @@ export default function Header() {
           </Link>
           <Link href="/#cadastro" onClick={() => setIsMenuOpen(false)} className="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-center text-sm mt-2">
             Fazer Cadastro
+          </Link>
+          <Link href="/submeter" onClick={() => setIsMenuOpen(false)} className="bg-amber-500 text-slate-950 font-bold px-4 py-2.5 rounded-xl text-center text-sm mt-2">
+            Submeter
           </Link>
         </div>
       )}

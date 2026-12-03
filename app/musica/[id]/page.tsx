@@ -27,7 +27,7 @@ export default function PaginaMusica({
   const [duracao, setDuracao] = useState('0:00');
 
   const audioRef = useRef<HTMLAudioElement>(null)
-  const audioUrl = musica?.mp3 || "";
+  const audioUrl = musica?.mp3 || undefined;
   // const audioUrl = "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3";
 
   useEffect(() => {
