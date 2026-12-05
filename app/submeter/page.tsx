@@ -1,11 +1,14 @@
 'use client';
 
-import React, { useState } from 'react';
-import { db } from '@/firebase';
+import React, { useEffect, useState } from 'react';
+import { useRouter } from "next/navigation";
+import { onAuthStateChanged, User } from "firebase/auth";
+import { auth, db } from '@/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import {
   Music,
-  User,
+  UserPen,
+  Loader2,
   Tag,
   FileText,
   UploadCloud,
@@ -13,7 +16,8 @@ import {
   AlertCircle,
   Copy,
   FileAudio,
-  Type
+  Type,
+  X
 } from 'lucide-react';
 
 interface NovaMusicaPayload {
@@ -55,9 +59,37 @@ export default function Submeter() {
   const [sucesso, setSucesso] = useState('');
   const [jsonResultado, setJsonResultado] = useState<NovaMusicaPayload | null>(null);
   const [copiado, setCopiado] = useState(false);
+  const [aceiteSubmissao, setAceiteSubmissao] = useState<boolean>(false);
+  const [modalSubmissaoAberto, setModalSubmissaoAberto] = useState<boolean>(false);
 
   const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME || '';
   const UPLOAD_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || '';
+
+  const router = useRouter();
+  const [user, setUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, (usuarioAtual) => {
+      if (!usuarioAtual) {
+        router.replace("/");
+      } else {
+        setUser(usuarioAtual);
+      }
+      setCarregando(false);
+    });
+
+    return () => unsub();
+  }, [router]);
+
+  if (carregando) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-300">
+        <Loader2 className="w-7 h-7 animate-spin text-amber-400" />
+      </div>
+    );
+  }
+
+  if (!user) return null;
 
   const handleEstiloChange = (estilo: string) => {
     if (estilos.includes(estilo)) {
@@ -90,6 +122,11 @@ export default function Submeter() {
     setErro('');
     setSucesso('');
     setJsonResultado(null);
+
+    if (!aceiteSubmissao) {
+      setErro("Você precisa ler e aceitar o Termo de Ciência, Autoria e Anuência para submeter a obra.");
+      return;
+    }
 
     if (!titulo.trim() || !letraTexto.trim()) {
       setErro('Os campos Título e Letra/Poema são obrigatórios.');
@@ -158,6 +195,12 @@ export default function Submeter() {
       await addDoc(collection(db, 'musicas'), {
         ...dadosMusica,
         criadoEm: serverTimestamp(),
+        aceiteSubmissao: true,
+        uid: user.uid,
+        autorEmail: user.email,
+        status: "pendente",
+        dataAceiteSubmissao: serverTimestamp(),
+        versaoTermoSubmissao: "1.0",
       });
 
       setJsonResultado(dadosMusica);
@@ -206,7 +249,7 @@ export default function Submeter() {
 
           <div>
             <label className="flex items-center gap-2 text-sm font-medium text-slate-300 mb-1.5">
-              <User className="w-4 h-4 text-amber-400" /> Autor(es)
+              <UserPen className="w-4 h-4 text-amber-400" /> Autor(es)
             </label>
             <input
               type="text"
@@ -288,6 +331,29 @@ export default function Submeter() {
           />
         </div>
 
+        {/* Aceite do Termo de Submissão de Obra */}
+<div className="flex items-start gap-3 pt-2">
+  <input
+    id="aceiteSubmissao"
+    type="checkbox"
+    checked={aceiteSubmissao}
+    onChange={(e) => setAceiteSubmissao(e.target.checked)}
+    required
+    className="mt-1 h-4 w-4 rounded border-slate-700 bg-slate-950 text-amber-500 focus:ring-amber-500 cursor-pointer"
+  />
+  <label htmlFor="aceiteSubmissao" className="text-xs text-slate-400 leading-relaxed">
+    Declaro que li e estou de acordo com o{" "}
+    <button
+      type="button"
+      onClick={() => setModalSubmissaoAberto(true)}
+      className="text-amber-400 hover:text-amber-300 underline font-semibold cursor-pointer"
+    >
+      Termo de Ciência, Autoria e Anuência para Submissão de Obra
+    </button>
+    .
+  </label>
+</div>
+
         <button
           type="submit"
           disabled={carregando}
@@ -345,6 +411,103 @@ export default function Submeter() {
           </pre>
         </div>
       )}
+
+
+      {/* Modal do Termo de Ciência, Autoria e Anuência para Submissão */}
+{modalSubmissaoAberto && (
+  <div
+    className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+    onClick={() => setModalSubmissaoAberto(false)}
+  >
+    <div
+      className="relative flex max-h-[85vh] w-full max-w-2xl flex-col rounded-2xl border border-slate-800 bg-slate-900 text-slate-200 shadow-2xl"
+      onClick={(e) => e.stopPropagation()}
+    >
+      {/* Cabeçalho do Modal */}
+      <div className="flex items-center justify-between border-b border-slate-800 px-6 py-4">
+        <h2 className="text-lg font-bold text-white">
+          Termo de Ciência, Autoria e Anuência para Submissão de Obra
+        </h2>
+        <button
+          type="button"
+          onClick={() => setModalSubmissaoAberto(false)}
+          className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white cursor-pointer"
+          aria-label="Fechar"
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Conteúdo com rolagem */}
+      <div className="space-y-4 overflow-y-auto px-6 py-5 text-sm leading-relaxed text-slate-300">
+        <p className="text-xs text-slate-400">
+          Versão 1.0 — Submissão e Curadoria | Editora Sossego
+        </p>
+
+        <div>
+          <h3 className="mb-1 font-semibold text-white">1. Autoria Original e Vedação ao Uso de IA</h3>
+          <p>
+            O proponente declara ser o legítimo autor ou titular dos direitos da obra enviada (ou
+            contar com ciência e anuência dos demais coautores). É expressamente vedada a submissão
+            de músicas, letras ou faixas geradas, compostas ou finalizadas por Inteligência
+            Artificial.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="mb-1 font-semibold text-white">2. Elegibilidade Editorial Inicial</h3>
+          <p>
+            A obra submetida à curadoria não deve possuir edição anterior ativa que impeça a
+            análise ou o eventual agenciamento editorial nos termos da política da plataforma.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="mb-1 font-semibold text-white">3. Formato Demo e Qualidade de Áudio</h3>
+          <p>
+            São aceitas versões demo com qualquer formação ou arranjo instrumental desejado pelo
+            proponente, desde que o áudio apresente clareza mínima para avaliação e esteja livre
+            de ruídos excessivos, distorções severas ou interferências ambientais que
+            prejudiquem a escuta.
+          </p>
+        </div>
+
+        <div>
+          <h3 className="mb-1 font-semibold text-white">4. Natureza Avaliativa da Submissão</h3>
+          <p>
+            O envio da obra destina-se à análise editorial e de repertório da Sossego e não
+            implica aprovação automática, publicação na vitrine ou celebração de contrato. As
+            condições específicas de publicação e eventual cobrança ou remuneração serão
+            apresentadas em etapa própria, caso a obra avance.
+          </p>
+        </div>
+      </div>
+
+      {/* Rodapé do Modal */}
+      <div className="flex items-center justify-end gap-3 border-t border-slate-800 px-6 py-4">
+        <button
+          type="button"
+          onClick={() => setModalSubmissaoAberto(false)}
+          className="rounded-lg border border-slate-700 px-4 py-2 text-xs font-medium text-slate-300 hover:bg-slate-800 cursor-pointer"
+        >
+          Fechar
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setAceiteSubmissao(true);
+            setModalSubmissaoAberto(false);
+          }}
+          className="rounded-lg bg-amber-500 px-4 py-2 text-xs font-bold text-slate-950 hover:bg-amber-400 cursor-pointer"
+        >
+          Concordar e fechar
+        </button>
+      </div>
+    </div>
+  </div>
+)}
+
+
     </div>
   );
 }
