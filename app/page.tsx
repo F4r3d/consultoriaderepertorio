@@ -1,30 +1,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Radio, Disc, UserCheck, Send, CheckCircle2, ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+import { Radio, Disc, UserCheck, MicVocal, CheckCircle2, ArrowRight, Headphones, ListMusic } from 'lucide-react';
 
 export default function SossegoLandingPage() {
-  const [profile, setProfile] = useState<'compositor' | 'interprete'>('compositor');
-  const [submitted, setSubmitted] = useState(false);
-  const [formData, setFormData] = useState({
-    nome: '',
-    email: '',
-    whatsapp: '',
-    genero: 'Sertanejo',
-    linkAudio: '',
-    mensagem: ''
-  });
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    setSubmitted(true);
-  };
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased selection:bg-amber-500 selection:text-slate-950">
@@ -50,20 +31,26 @@ export default function SossegoLandingPage() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="#cadastro"
-              onClick={() => setProfile('compositor')}
+            <Link
+              href="/cadastro?perfil=compositor"
               className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-4 rounded-xl transition-all shadow-xl shadow-amber-500/20 flex items-center justify-center gap-2"
             >
-              Sou Compositor <ArrowRight className="w-5 h-5" />
-            </a>
-            <a
-              href="#cadastro"
-              onClick={() => setProfile('interprete')}
+              Sou Compositor <ListMusic className="w-5 h-5" />
+            </Link>
+
+            <Link
+              href="/cadastro?perfil=interprete"
               className="bg-slate-900 hover:bg-slate-800 text-slate-100 font-semibold border border-slate-700 px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2"
             >
-              Sou Intérprete / Produtor
-            </a>
+              Sou Intérprete <MicVocal className="w-5 h-5" />
+            </Link>
+
+            <Link
+              href="/cadastro?perfil=produtor"
+              className="bg-slate-900 hover:bg-slate-800 text-slate-100 font-semibold border border-slate-700 px-8 py-4 rounded-xl transition-all flex items-center justify-center gap-2"
+            >
+              Sou Produtor < Headphones className="w-5 h-5" />
+            </Link>
           </div>
         </div>
       </section>
@@ -172,16 +159,16 @@ export default function SossegoLandingPage() {
 
       {/* Footer */}
       <footer className="py-10 px-6 border-t border-slate-900 bg-slate-950 text-slate-500 text-sm text-center">
-  <p>
-    © {new Date().getFullYear()}{" "}
-    <img
-      src="/logo_sossego.png"
-      alt=""
-      className="inline-block h-8 w-auto align-middle mx-1"
-    />
-    <strong>Sossego Produções Edição Ativa & Produção Musical</strong>. Todos os direitos reservados.
-  </p>
-</footer>
+        <p>
+          © {new Date().getFullYear()}{" "}
+          <img
+            src="/logo_sossego.png"
+            alt=""
+            className="inline-block h-8 w-auto align-middle mx-1"
+          />
+          <strong>Sossego Produções Edição Ativa & Produção Musical</strong>. Todos os direitos reservados.
+        </p>
+      </footer>
     </div>
   );
 }

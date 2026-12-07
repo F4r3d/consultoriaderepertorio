@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, query, where } from 'firebase/firestore';
 import { db } from '@/firebase';
 import ItemMusica from '@/components/ItemMusica';
 
@@ -14,23 +14,27 @@ function ConteudoMusicas() {
   const [carregando, setCarregando] = useState(true);
 
   useEffect(() => {
-    async function buscarMusicas() {
-      try {
-        const querySnapshot = await getDocs(collection(db, 'musicas'));
-        const lista = querySnapshot.docs.map(doc => ({
-          id: doc.id,
-          ...doc.data()
-        }));
-        setMusicas(lista);
-      } catch (error) {
-        console.error("Erro ao buscar músicas do Firebase:", error);
-      } finally {
-        setCarregando(false);
-      }
+  async function buscarMusicas() {
+    try {
+      const q = query(
+        collection(db, "musicas"),
+        where("status", "==", "aprovada")
+      );
+      const querySnapshot = await getDocs(q);
+      const lista = querySnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+      setMusicas(lista);
+    } catch (error) {
+      console.error("Erro ao buscar músicas do Firebase:", error);
+    } finally {
+      setCarregando(false);
     }
+  }
 
-    buscarMusicas();
-  }, []);
+  buscarMusicas();
+}, []);
 
   // Filtra as músicas de acordo com o estilo que veio na URL
   const musicasFiltradas = musicas.filter(musica => {
